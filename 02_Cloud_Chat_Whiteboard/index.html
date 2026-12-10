@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雲端聊天室與共筆白板｜MQTT 實作</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="mqtt311.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-mode="cloud">
+<main>
+  <header><p class="tag">物聯網第 10 堂 · 02</p>
+    <h1>雲端聊天室與共筆白板</h1>
+    <p>同一組可以在手機和電腦同步聊天、畫圖。</p></header>
+  <details open>
+    <summary>連線設定</summary>
+    <form id="connect">
+      <label class="wide">Broker WebSocket 網址<input id="url" required type="url" placeholder="wss://broker.example.com/mqtt" spellcheck="false"></label>
+      <label>班級代號<input id="room" required value="mcu10" maxlength="20" spellcheck="false"></label>
+      <label>組別<input id="group" required value="g01" maxlength="20" spellcheck="false"></label>
+      <label>暱稱<input id="name" required maxlength="20" placeholder="例如：小林"></label>
+      <label>示範帳號（選填）<input id="user" autocomplete="off" maxlength="100" spellcheck="false"></label>
+      <label>示範密碼（選填）<input id="password" type="password" autocomplete="new-password" maxlength="200"></label>
+      <div class="actions"><button id="connectBtn">連線</button><button id="disconnect" type="button" class="plain" disabled>中斷</button></div>
+    </form>
+    <p id="status" role="status" class="status">尚未連線</p>
+    <p id="topics" class="small">連線後顯示主題。</p>
+  </details>
+  <div class="split">
+    <section aria-labelledby="chatTitle">
+      <h2 id="chatTitle">聊天室</h2>
+      <p class="small">即時收發，新加入的裝置不會補看舊訊息。</p>
+      <ol id="messages" role="log" aria-label="聊天訊息"></ol>
+      <form id="chat"><label>發言<input id="message" required maxlength="240" placeholder="輸入一則訊息" autocomplete="off"></label><button id="send" disabled>送出</button></form>
+    </section>
+    <section aria-labelledby="boardTitle">
+      <h2 id="boardTitle">共筆白板</h2>
+      <p class="small">用滑鼠或手指畫。清空只影響本組白板。</p>
+      <canvas id="board" width="1000" height="625" aria-label="本組共筆白板">需要支援 Canvas 的瀏覽器。</canvas>
+      <div class="actions boardbar">
+        <label>筆色 <input id="color" type="color" value="#1758af"></label>
+        <button id="clear" type="button" class="plain" disabled>清空本組白板</button>
+      </div>
+    </section>
+  </div>
+  <p id="notice" class="small" role="status"></p>
+</main>
+</body>
+</html>
